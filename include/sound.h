@@ -1,9 +1,9 @@
 #ifndef SOUND_H
 #define SOUND_H
 
-#include <iostream>
 #include <string>
 
+#include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
 
 namespace Graphic
@@ -30,7 +30,7 @@ namespace Graphic
         void play(int loops, int channel = -1);
         void pause();
         void unpause();
-        void stop();
+        void stop(int channel = -1);
         bool isPaused() const { return (Mix_PausedMusic() == 1) ? true : false; }
         
         Sound(const Sound&) = delete;

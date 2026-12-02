@@ -11,7 +11,7 @@ bool Graphic::Renderer::create(const Window& window, int index, Uint32 flags)
     
     if (m_renderer == nullptr)
     {
-        std::cerr << "Can't create renderer. SDL error: " << SDL_GetError() << '\n';
+        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "Can't create renderer. SDL error: %s", SDL_GetError());
         return false;
     }
 
@@ -35,11 +35,7 @@ void Graphic::Renderer::setLogicalSize(int w, int h)
 
 void Graphic::Renderer::getLogicalSize(int& w, int& h) const
 {
-    SDL_Rect vp {};
-    SDL_RenderGetViewport(m_renderer, &vp);
-
-    w = vp.w;
-    h = vp.h;
+    SDL_RenderGetLogicalSize(m_renderer, &w, &h);
 }
 
 void Graphic::Renderer::getLogicalCoords(int& x, int& y) const
@@ -60,7 +56,7 @@ bool Graphic::Renderer::copy(const Texture& texture, int x, int y, int w, int h,
 {
     if (texture.getTexture() == nullptr)
     {
-        std::cerr << "Can't copy null texture.\n";
+        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "Can't copy null texture.");
         return false;
     }
 

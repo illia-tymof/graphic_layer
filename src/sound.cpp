@@ -17,7 +17,7 @@ bool Graphic::Sound::load(const std::string& path, bool isMusic)
 
     if (m_music == nullptr && m_sound == nullptr)
     {
-        std::cerr << "Can't load sound. Mixer error: " << Mix_GetError() << '\n';
+        SDL_LogError(SDL_LOG_CATEGORY_AUDIO, "Can't load sound. Mixer error: %s", Mix_GetError());
         return false;
     }
 
@@ -59,10 +59,15 @@ void Graphic::Sound::unpause()
     }
 }
 
-void Graphic::Sound::stop()
+void Graphic::Sound::stop(int channel)
 {
     if (m_isMusic)
     {
         Mix_HaltMusic();
+    }
+
+    else
+    {
+        Mix_HaltChannel(channel);
     }
 }

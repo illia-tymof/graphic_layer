@@ -1,7 +1,6 @@
 #ifndef IMAGE_H
 #define IMAGE_H
 
-#include <iostream>
 #include <string>
 
 #include <SDL2/SDL.h>

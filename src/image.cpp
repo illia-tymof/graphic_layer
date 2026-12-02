@@ -9,7 +9,7 @@ bool Graphic::Image::load(const std::string& path)
         m_surface = IMG_Load(path.c_str());
         if (m_surface == nullptr)
         {
-            std::cerr << "Can't load '" << path << "' image. IMG error: " << IMG_GetError() << '\n';
+            SDL_LogError(SDL_LOG_CATEGORY_VIDEO, "Can't load '%s' image. IMG error: %s", path.c_str(), IMG_GetError());
             return false;
         }
 
@@ -28,14 +28,14 @@ bool Graphic::Image::optimiseFor(const Window& window)
     SDL_Surface* optimasedSurf { nullptr };
     if (window.getSurface() == nullptr)
     {
-        std::cerr << "Can't optimise for null surface.\n";
+        SDL_LogError(SDL_LOG_CATEGORY_VIDEO, "Can't optimise for null surface.\n");
         return false;
     }
 
     optimasedSurf = SDL_ConvertSurface(m_surface, window.getSurface()->format, 0);
     if (optimasedSurf == nullptr)
     {
-        std::cerr << "Can't optimise image for surface. SDL error: " << SDL_GetError() << '\n';
+        SDL_LogError(SDL_LOG_CATEGORY_VIDEO, "Can't optimise image for surface. SDL error: %s", SDL_GetError());
         return false;
     }
 

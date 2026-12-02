@@ -8,7 +8,7 @@ bool Graphic::Font::load(const std::string& path, int size)
 
     if (m_font == nullptr)
     {
-        std::cerr << "Can't open font. TTF error: " << TTF_GetError() << '\n';
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Can't open font. TTF error: %s", TTF_GetError());
         return false;
     }
 

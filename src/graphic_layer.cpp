@@ -6,45 +6,44 @@ bool Graphic::init(int subsystem)
 
     initedSubsystems |= subsystem;
 
-    if (subsystem && Init::init_sdl)
+    if (subsystem & Init::init_sdl)
     {
         if (SDL_Init(SDL_INIT_EVERYTHING))
         {
-            std::cout << "Can't init SDL. SDL error: " << SDL_GetError() << '\n';
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Can't init SDL. SDL error: %s", SDL_GetError());
             succeed = false;
         }
     }
 
-    if (subsystem && Init::init_img)
+    if (subsystem & Init::init_img)
     {
         if ((IMG_Init(imgFlags) & imgFlags) != imgFlags)
         {
-            std::cerr << "Can't init IMG. IMG error: " << IMG_GetError() << '\n';
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Can't init IMG. IMG error: %s", IMG_GetError());
             succeed = false;
         }
     }
 
-    if (subsystem && Init::init_ttf)
+    if (subsystem & Init::init_ttf)
     {
         if (TTF_Init())
         {
-            std::cerr << "Can't init TTF. TTF error: " << TTF_GetError() << '\n';
-            SDL_Quit();
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Can't init TTF. TTF error: %s", TTF_GetError());
             succeed = false;
         }
     }
 
-    if (subsystem && Init::init_mix)
+    if (subsystem & Init::init_mix)
     {
         if ((Mix_Init(mixerFlags) & mixerFlags) != mixerFlags)
         {
-            std::cerr << "Can't init Mixer. Mixer error: " << Mix_GetError() << '\n';
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Can't init Mixer. Mixer error: %s", Mix_GetError());
             succeed = false;
         }
 
         if (Mix_OpenAudio(soundFrequency, soundFormat, soundChannels, soundChunkSize) < 0)
         {
-            std::cerr << "Can't init Mixer. Mixer error: " << Mix_GetError() << '\n';
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Can't init Mixer. Mixer error: %s", Mix_GetError());
             succeed = false;
         }
     }

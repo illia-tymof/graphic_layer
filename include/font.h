@@ -1,7 +1,6 @@
 #ifndef FONT_H
 #define FONT_H
 
-#include <iostream>
 #include <string>
 
 #include <SDL2/SDL_ttf.h>

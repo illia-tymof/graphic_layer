@@ -1,8 +1,6 @@
 #ifndef GRAPHIC_LAYER_H
 #define GRAPHIC_LAYER_H
 
-#include <iostream>
-
 #include "camera.h"
 #include "font.h"
 #include "image.h"
