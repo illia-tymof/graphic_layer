@@ -1,5 +1,5 @@
 #include "graphic_layer.h"
-#include <SDL2/SDL.h>
+#include <SDL.h>
 
 #include <array>
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* args[])

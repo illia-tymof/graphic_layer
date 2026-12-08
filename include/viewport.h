@@ -1,7 +1,7 @@
 #ifndef VIEWPORT_H
 #define VIEWPORT_H
 
-#include <SDL2/SDL.h>
+#include <SDL.h>
 
 namespace Graphic
 {
