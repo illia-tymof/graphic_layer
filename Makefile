@@ -1,5 +1,8 @@
 CC = g++
-COMPILER_FLAGS := -std=c++20 -g -O0 -Wall -Wextra -Iinclude
+
+SDL2_INCLUDE_PATHS ?= $(shell pkg-config --cflags sdl2 SDL2_image SDL2_ttf SDL2_mixer 2>/dev/null)
+COMPILER_FLAGS := -std=c++20 -g -O0 -Wall -Wextra -Iinclude $(SDL2_INCLUDE_PATHS)
+
 LINKER_FLAGS := -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer
 
 BUILD_DIR := build
